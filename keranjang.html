@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keranjang Belanja | Alterra</title>
+<meta name="description" content="Periksa pesanan peralatan hiking Anda dan bayar dengan QRIS atau WhatsApp.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.contoh-domain-anda.com/keranjang.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Keranjang Belanja | Alterra"><meta property="og:description" content="Periksa pesanan peralatan hiking Anda dan bayar dengan QRIS atau WhatsApp."><meta property="og:url" content="https://www.contoh-domain-anda.com/keranjang.html"><meta property="og:site_name" content="Alterra Outdoor Gear">
+<meta property="og:image" content="https://www.contoh-domain-anda.com/img/og-alterra.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Logo Alterra Outdoor Gear"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#333c2c">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+<header class="head">
+  <a class="logo" href="index.html" aria-label="Alterra Outdoor Gear, ke beranda"><img src="img/Logo-Alterra.webp" alt="Alterra Outdoor Gear" width="170" height="32"></a>
+  <nav class="nav" aria-label="Menu utama"><a href="index.html">Beranda</a><a href="produk.html">Produk</a><a href="kategori.html">Kategori</a><a href="artikel.html">Artikel</a><a href="kontak.html">Kontak</a></nav>
+  <div class="icons">
+    <button id="searchToggle" aria-label="Cari produk" aria-expanded="false">⌕</button>
+    <a href="keranjang.html" aria-label="Buka keranjang">🛒<span id="count">0</span></a>
+  </div>
+  <form class="search" id="searchForm" action="produk.html" method="get" role="search" hidden>
+    <label class="sr" for="q">Cari peralatan hiking</label>
+    <input id="q" name="q" type="search" placeholder="Cari tenda, carrier, sepatu..." autocomplete="off">
+  </form>
+</header>
+<main class="ck">
+<section class="ck-hero">
+  <img src="img/hero-kategori.webp" alt="" width="1600" height="600" fetchpriority="high">
+  <div class="ck-hero-in"><h1>Checkout</h1><p>Periksa pesanan, lengkapi alamat pengiriman, lalu pilih cara pembayaran.</p><svg class="ck-sw" viewBox="0 0 120 10" aria-hidden="true" focusable="false"><path d="M2 7C30 1 62 1 118 5" fill="none" stroke="#e8731a" stroke-width="3" stroke-linecap="round"/></svg></div>
+</section>
+<ol class="ck-steps" aria-label="Langkah checkout">
+  <li class="on" aria-current="step"><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.4-1.1L20.5 8H6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg></span><span class="l">Keranjang</span></li>
+  <li><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4H14v11H2zM15 8h3.4l3.6 3.7V15h-7z" fill="currentColor"/><circle cx="7" cy="17.5" r="2.4" fill="currentColor" stroke="#fff" stroke-width="1.4"/><circle cx="17.5" cy="17.5" r="2.4" fill="currentColor" stroke="#fff" stroke-width="1.4"/></svg></span><span class="l">Alamat</span></li>
+  <li><span class="n">3</span><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="currentColor"/><rect x="2" y="9" width="20" height="3" fill="#fff"/></svg></span><span class="l">Pembayaran</span></li>
+</ol>
+<section class="ck-wrap">
+  <div class="ck-main">
+    <section class="ck-card" id="stp1" aria-labelledby="h1s">
+      <h2 id="h1s"><span class="hi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.4-1.1L20.5 8H6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg></span>Keranjang Belanja</h2><p class="sub">Periksa jumlah dan pilihan produk Anda.</p>
+      <ul id="items" class="citems"></ul>
+      <div class="ck-act"><a class="btn alt" href="produk.html">← Tambah Produk</a><button type="button" class="btn" id="toStep2">Lanjut ke Alamat →</button></div>
+    </section>
+    <section class="ck-card" id="stp2" aria-labelledby="h2s" hidden>
+      <h2 id="h2s"><span class="hi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg></span>Alamat Pengiriman</h2><p class="sub">Pastikan alamat sudah benar agar pesanan sampai dengan aman.</p>
+      <p class="ck-login" id="ckLogin"></p>
+      <div class="shipf ck-form">
+        <label class="f full"><span>Nama Penerima <i class="req">*</i></span><input id="cName" type="text" autocomplete="name" placeholder="Nama lengkap penerima" required></label>
+        <label class="f"><span>Nomor WhatsApp <i class="req">*</i></span><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required></label>
+        <label class="f"><span>Provinsi <i class="req">*</i></span><select id="zone" required><option value="" selected disabled>Pilih Provinsi</option><option value="35000">Aceh</option><option value="35000">Sumatera Utara</option><option value="35000">Sumatera Barat</option><option value="35000">Riau</option><option value="35000">Kepulauan Riau</option><option value="35000">Jambi</option><option value="35000">Sumatera Selatan</option><option value="35000">Kepulauan Bangka Belitung</option><option value="35000">Bengkulu</option><option value="35000">Lampung</option><option value="18000">Banten</option><option value="18000">DKI Jakarta</option><option value="18000">Jawa Barat</option><option value="15000">Jawa Tengah</option><option value="15000">DI Yogyakarta</option><option value="12000">Jawa Timur</option><option value="35000">Bali</option><option value="35000">Nusa Tenggara Barat</option><option value="50000">Nusa Tenggara Timur</option><option value="50000">Kalimantan Barat</option><option value="50000">Kalimantan Tengah</option><option value="50000">Kalimantan Selatan</option><option value="50000">Kalimantan Timur</option><option value="50000">Kalimantan Utara</option><option value="50000">Sulawesi Utara</option><option value="50000">Gorontalo</option><option value="50000">Sulawesi Tengah</option><option value="50000">Sulawesi Barat</option><option value="50000">Sulawesi Selatan</option><option value="50000">Sulawesi Tenggara</option><option value="50000">Maluku</option><option value="50000">Maluku Utara</option><option value="50000">Papua</option><option value="50000">Papua Barat</option><option value="50000">Papua Barat Daya</option><option value="50000">Papua Tengah</option><option value="50000">Papua Pegunungan</option><option value="50000">Papua Selatan</option></select></label>
+        <label class="f"><span>Kota / Kabupaten <i class="req">*</i></span><input id="cCity" type="text" autocomplete="address-level2" placeholder="Contoh: Kota Malang" required></label>
+        <label class="f"><span>Kecamatan <i class="req">*</i></span><input id="cDist" type="text" autocomplete="address-level3" placeholder="Contoh: Lowokwaru" required></label>
+        <label class="f full"><span>Alamat Lengkap <i class="req">*</i></span><textarea id="cAddr" rows="3" autocomplete="street-address" placeholder="Contoh: Jl. Melati No. 123, RT/RW 01/02, kelurahan, kode pos" required></textarea></label>
+        <label class="chk full"><input id="cSave" type="checkbox" checked><span>Simpan alamat ini untuk pemesanan berikutnya</span></label>
+      </div>
+      <div class="ck-act"><button type="button" class="btn alt" id="backStep1">← Kembali ke Keranjang</button><button type="button" class="btn" id="toStep3">Lanjut ke Pembayaran →</button></div>
+    </section>
+    <section class="ck-card" id="stp3" aria-labelledby="h3s" hidden>
+      <h2 id="h3s"><span class="hi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="currentColor"/><rect x="2" y="9" width="20" height="3" fill="#fff"/></svg></span>Pembayaran</h2><p class="sub">Pilih cara pembayaran yang Anda inginkan.</p>
+      <div class="ck-recap"><b>Dikirim ke</b><p id="recName"></p><p id="recAddr"></p></div>
+      <button class="btn full" id="payQris">Bayar dengan QRIS</button>
+      <p class="qhint">QRIS bisa dibayar lewat BCA, BNI, BRI, Mandiri, GoPay, OVO, DANA, dan aplikasi lain yang mendukung QRIS.</p>
+      <button class="btn alt full" id="payWa">Pesan lewat WhatsApp</button>
+      <p class="muted pn">Pesan WhatsApp langsung berisi detail pengiriman dan pesanan Anda. Garansi tukar baru 12 bulan. Dikirim 1 hari kerja.</p>
+      <div class="ck-act one"><button type="button" class="btn alt" id="backStep2">← Ubah Alamat</button></div>
+    </section>
+  </div>
+  <aside class="ck-sum" aria-labelledby="hs">
+    <h2 id="hs">Ringkasan Pesanan<svg class="ck-sw" viewBox="0 0 120 10" aria-hidden="true" focusable="false"><path d="M2 7C30 1 62 1 118 5" fill="none" stroke="#e8731a" stroke-width="3" stroke-linecap="round"/></svg></h2>
+    <ul id="sumItems" class="ck-si"></ul>
+    <dl><div><dt>Subtotal</dt><dd id="sub">Rp0</dd></div><div><dt>Ongkir</dt><dd id="ship">Rp0</dd></div><div class="t"><dt>Total</dt><dd id="tot">Rp0</dd></div></dl>
+    <div class="ck-safe"><span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M12 2l8 3v6.2c0 5-3.4 9.1-8 10.8-4.6-1.7-8-5.8-8-10.8V5z" fill="currentColor"/><path d="M8.2 12l2.8 2.8 4.9-5.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Transaksi Anda aman</b><small>Data Anda hanya dipakai untuk memproses pesanan ini.</small></div></div>
+  </aside>
+</section>
+<dialog id="qris" aria-labelledby="qt"><h2 id="qt">Scan untuk membayar</h2><canvas id="qr" width="232" height="232" role="img" aria-label="Kode QRIS contoh"></canvas><p class="amount" id="qAmount"></p><p class="qship" id="qShip"></p><p class="qapps-l">Scan dengan aplikasi bank atau e-wallet apa saja yang mendukung QRIS:</p><ul class="qapps"><li>BCA</li><li>BNI</li><li>BRI</li><li>Mandiri</li><li>BSI</li><li>CIMB Niaga</li><li>GoPay</li><li>OVO</li><li>DANA</li><li>ShopeePay</li><li>LinkAja</li></ul><p class="muted">Berlaku <b id="timer">15:00</b>. Buka e-Wallet atau m-Banking, pilih Scan QR.</p><p class="note">Ini tampilan contoh. QR asli harus dibuat lewat payment gateway (Midtrans, Xendit, atau DOKU).</p><button class="btn full" id="paid">Saya sudah bayar</button><button class="link" id="qClose">Batal</button></dialog>
+</main>
+<footer class="foot" id="kontak">
+  <div class="foot-in">
+    <div><a class="logo light" href="index.html"><img src="img/Logo-Alterra.webp" alt="Alterra Outdoor Gear" width="170" height="32" loading="lazy"></a><p>Toko peralatan hiking di Malang, Jawa Timur.</p></div>
+    <div><h3>Menu</h3><nav aria-label="Menu footer"><ul><li><a href="index.html">Beranda</a></li><li><a href="produk.html">Katalog Peralatan Hiking</a></li><li><a href="kategori.html">Kategori Peralatan Hiking</a></li><li><a href="artikel.html">Panduan Mendaki Gunung</a></li><li><a href="kontak.html">Kontak Toko Hiking Malang</a></li></ul></nav></div>
+    <div><h3>Hubungi Kami</h3><a href="https://wa.me/6281336801141?text=Halo%20Alterra%20Outdoor%20Gear%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener">WhatsApp: 0813-3680-1141</a><span>halo@contoh-domain-anda.com</span><span>Malang, Jawa Timur</span></div>
+  </div>
+  <p class="copy">© 2026 Alterra Outdoor Gear. Semua hak dilindungi.</p>
+</footer>
+<nav class="bnav" aria-label="Menu bawah"><a href="index.html">Beranda</a><a href="produk.html">Produk</a><a href="kategori.html">Kategori</a><a href="keranjang.html">Keranjang <span id="count2">0</span></a></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js" defer></script>
+</body>
+</html>

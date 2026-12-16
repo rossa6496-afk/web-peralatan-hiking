@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akun Saya | Alterra</title>
+<meta name="description" content="Masuk atau daftar akun Alterra untuk menyimpan data pengiriman dan melihat riwayat pesanan.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.contoh-domain-anda.com/akun.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Keranjang Belanja | Alterra"><meta property="og:description" content="Periksa pesanan peralatan hiking Anda dan bayar dengan QRIS atau WhatsApp."><meta property="og:url" content="https://www.contoh-domain-anda.com/keranjang.html"><meta property="og:site_name" content="Alterra Outdoor Gear">
+<meta property="og:image" content="https://www.contoh-domain-anda.com/img/og-alterra.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Logo Alterra Outdoor Gear"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#333c2c">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+<header class="head">
+  <a class="logo" href="index.html" aria-label="Alterra Outdoor Gear, ke beranda"><img src="img/Logo-Alterra.webp" alt="Alterra Outdoor Gear" width="170" height="32"></a>
+  <nav class="nav" aria-label="Menu utama"><a href="index.html">Beranda</a><a href="produk.html">Produk</a><a href="kategori.html">Kategori</a><a href="artikel.html">Artikel</a><a href="kontak.html">Kontak</a></nav>
+  <div class="icons">
+    <button id="searchToggle" aria-label="Cari produk" aria-expanded="false">⌕</button>
+    <a href="keranjang.html" aria-label="Buka keranjang">🛒<span id="count">0</span></a>
+  </div>
+  <form class="search" id="searchForm" action="produk.html" method="get" role="search" hidden>
+    <label class="sr" for="q">Cari peralatan hiking</label>
+    <input id="q" name="q" type="search" placeholder="Cari tenda, carrier, sepatu..." autocomplete="off">
+  </form>
+</header>
+<main class="ck ak">
+<section class="ck-hero">
+  <img src="img/hero-kategori.webp" alt="" width="1600" height="600" fetchpriority="high">
+  <div class="ck-hero-in"><h1>Akun Saya</h1><p>Masuk atau daftar untuk menyimpan data pengiriman dan melihat riwayat pesanan.</p><svg class="ck-sw" viewBox="0 0 120 10" aria-hidden="true" focusable="false"><path d="M2 7C30 1 62 1 118 5" fill="none" stroke="#e8731a" stroke-width="3" stroke-linecap="round"/></svg></div>
+</section>
+<section class="ak-wrap">
+  <div class="ck-card ak-auth" id="akAuth">
+    <div class="ak-tabs" role="tablist" aria-label="Masuk atau daftar">
+      <button type="button" role="tab" id="tabIn" aria-selected="true" aria-controls="formIn">Masuk</button>
+      <button type="button" role="tab" id="tabUp" aria-selected="false" aria-controls="formUp">Daftar</button>
+    </div>
+    <form id="formIn" class="shipf ak-form" role="tabpanel" aria-labelledby="tabIn" novalidate>
+      <label class="f"><span>Email</span><input id="inEmail" type="email" autocomplete="email" placeholder="nama@email.com" required></label>
+      <label class="f"><span>Kata sandi</span><input id="inPass" type="password" autocomplete="current-password" placeholder="Kata sandi Anda" required></label>
+      <p class="ak-msg" id="msgIn" role="alert"></p>
+      <button class="btn full" type="submit">Masuk</button>
+      <p class="muted ak-sw">Belum punya akun? <button type="button" class="ak-link" data-go="up">Daftar sekarang</button></p>
+    </form>
+    <form id="formUp" class="shipf ak-form" role="tabpanel" aria-labelledby="tabUp" hidden novalidate>
+      <label class="f"><span>Nama lengkap</span><input id="upName" type="text" autocomplete="name" placeholder="Nama lengkap" required></label>
+      <label class="f"><span>Email</span><input id="upEmail" type="email" autocomplete="email" placeholder="nama@email.com" required></label>
+      <label class="f"><span>Nomor WhatsApp</span><input id="upPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required></label>
+      <label class="f"><span>Kata sandi (minimal 6 karakter)</span><input id="upPass" type="password" autocomplete="new-password" placeholder="Buat kata sandi" required></label>
+      <p class="ak-msg" id="msgUp" role="alert"></p>
+      <button class="btn full" type="submit">Buat Akun</button>
+      <p class="muted ak-sw">Sudah punya akun? <button type="button" class="ak-link" data-go="in">Masuk</button></p>
+    </form>
+    <p class="muted ak-note">Akun disimpan di browser perangkat ini, jadi tidak otomatis ikut ke perangkat lain.</p>
+  </div>
+
+  <div class="ak-me" id="akMe" hidden>
+    <div class="ck-card ak-prof">
+      <div class="ak-head"><i class="ak-av" id="meAv"></i><div><h2 id="meName"></h2><p id="meEmail" class="muted"></p></div></div>
+      <form id="formMe" class="shipf ak-form" novalidate>
+        <label class="f"><span>Nama lengkap</span><input id="meN" type="text" autocomplete="name" required></label>
+        <label class="f"><span>Nomor WhatsApp</span><input id="meP" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <p class="ak-msg" id="msgMe" role="status"></p>
+        <div class="ck-act"><button type="button" class="btn alt" id="logout">Keluar</button><button class="btn" type="submit">Simpan Perubahan</button></div>
+      </form>
+    </div>
+    <div class="ck-card ak-orders">
+      <h2>Riwayat Pesanan</h2><p class="sub">Pesanan yang Anda kirim lewat checkout saat sudah masuk.</p>
+      <ul id="orders" class="ak-ol"></ul>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot" id="kontak">
+  <div class="foot-in">
+    <div><a class="logo light" href="index.html"><img src="img/Logo-Alterra.webp" alt="Alterra Outdoor Gear" width="170" height="32" loading="lazy"></a><p>Toko peralatan hiking di Malang, Jawa Timur.</p></div>
+    <div><h3>Menu</h3><nav aria-label="Menu footer"><ul><li><a href="index.html">Beranda</a></li><li><a href="produk.html">Katalog Peralatan Hiking</a></li><li><a href="kategori.html">Kategori Peralatan Hiking</a></li><li><a href="artikel.html">Panduan Mendaki Gunung</a></li><li><a href="kontak.html">Kontak Toko Hiking Malang</a></li></ul></nav></div>
+    <div><h3>Hubungi Kami</h3><a href="https://wa.me/6281336801141?text=Halo%20Alterra%20Outdoor%20Gear%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener">WhatsApp: 0813-3680-1141</a><span>halo@contoh-domain-anda.com</span><span>Malang, Jawa Timur</span></div>
+  </div>
+  <p class="copy">© 2026 Alterra Outdoor Gear. Semua hak dilindungi.</p>
+</footer>
+<nav class="bnav" aria-label="Menu bawah"><a href="index.html">Beranda</a><a href="produk.html">Produk</a><a href="kategori.html">Kategori</a><a href="keranjang.html">Keranjang <span id="count2">0</span></a></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js" defer></script>
+<script src="akun.js" defer></script>
+</body>
+</html>
