@@ -65,26 +65,6 @@ const chips=$('#chips');
 if(chips)chips.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;history.replaceState(null,'',cat==='all'?location.pathname:location.pathname+'?cat='+cat);render()});
 const so=$('#sort');if(so)so.addEventListener('change',e=>{sort=e.target.value;render()});
 
-// Akun (disimpan di browser ini): ikon di header + data pengguna untuk checkout
-const AK={u:'alterra-users',s:'alterra-session',o:'alterra-orders'};
-const akRead=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}};
-const me=(()=>{const e=localStorage.getItem(AK.s),u=akRead(AK.u);return e&&u[e]?Object.assign({e},u[e]):null})();
-(()=>{
-  const cartLink=document.querySelector('.icons a[href="keranjang.html"]');if(!cartLink)return;
-  const a=document.createElement('a');a.className='acc';a.href='akun.html';
-  a.setAttribute('aria-label',me?'Akun saya: '+me.n:'Masuk atau daftar akun');
-  if(location.pathname.split('/').pop()==='akun.html')a.setAttribute('aria-current','page');
-  a.innerHTML=me?'<i class="av"></i>':'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  if(me)a.querySelector('.av').textContent=(me.n||'?').trim().charAt(0).toUpperCase();
-  cartLink.before(a);
-})();
-const saveOrder=via=>{
-  if(!me)return;
-  try{const all=akRead(AK.o),{t}=sums(),d=shipData();
-    (all[me.e]=all[me.e]||[]).unshift({id:'ALT-'+Date.now().toString(36).toUpperCase(),t:Date.now(),via,total:t,ship:d,items:Object.entries(cart).map(([k,c])=>{const x=item(k);return{n:x.n,o:opt(x),c,p:x.p}})});
-    localStorage.setItem(AK.o,JSON.stringify(all))}catch(e){}
-};
-
 // Pencarian header
 const sf=$('#searchForm'),qi=$('#q');
 if(q&&qi){qi.value=prm.get('q')}
@@ -114,51 +94,82 @@ document.addEventListener('click',e=>{
 });
 const zone=$('#zone');
 const sums=()=>{const s=Object.entries(cart).reduce((t,[k,n])=>t+item(k).p*n,0);const sh=s&&zone?Number(zone.value):0;return{s,sh,t:s+sh}};
-const thumbHtml=x=>`<span class="e"><img src="img/produk-${x.id}.webp" alt="" width="64" height="64" loading="lazy" onerror="this.parentNode.textContent='${x.e}'"></span>`;
 function upd(){
   const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#count').textContent=n;$('#count2').textContent=n;save();
   const it=$('#items');if(!it)return;
   const ent=Object.entries(cart);
-  it.innerHTML=n?ent.map(([k,c])=>{const x=item(k);return`<li>${thumbHtml(x)}<div class="cname">${x.n}${opt(x)?`<small>${opt(x)}</small>`:''}<b>${rp(x.p)}</b><div class="q"><button data-q="${k},-1" aria-label="Kurangi">−</button><span>${c}</span><button data-q="${k},1" aria-label="Tambah">+</button></div></div><div class="ck-lt"><span>${rp(x.p*c)}</span><button class="rm" data-q="${k},-999" aria-label="Hapus ${x.n}">Hapus</button></div></li>`}).join(''):'<li class="emptyc">Keranjang masih kosong. <a href="produk.html">Pilih peralatan hiking</a></li>';
-  const si=$('#sumItems');
-  if(si)si.innerHTML=n?ent.map(([k,c])=>{const x=item(k);return`<li>${thumbHtml(x)}<div><b>${x.n}</b><small>${opt(x)?opt(x)+' · ':''}× ${c}</small></div><span>${rp(x.p*c)}</span></li>`}).join(''):'<li class="emptyc">Belum ada produk.</li>';
-  const{s,sh,t}=sums();$('#sub').textContent=rp(s);$('#ship').textContent=zone&&!zone.value?'—':rp(sh);$('#tot').textContent=rp(t);
-  const b2=$('#toStep2');if(b2)b2.disabled=!n;
+  const thumb=x=>`<span class="ci-img"><img src="img/produk-${x.id}.webp" alt="${x.n}" width="80" height="80" loading="lazy" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><em aria-hidden="true">${x.e}</em></span>`;
+  it.innerHTML=n?ent.map(([k,c])=>{const x=item(k);return`<li class="ci">${thumb(x)}<div class="ci-b"><b class="ci-n">${x.n}</b>${opt(x)?`<small>${opt(x)}</small>`:''}<span class="ci-p">${rp(x.p)}</span><div class="q"><button type="button" data-q="${k},-1" aria-label="Kurangi">−</button><span>${c}</span><button type="button" data-q="${k},1" aria-label="Tambah">+</button></div></div><div class="ci-r"><strong>${rp(x.p*c)}</strong><button type="button" class="ci-x" data-q="${k},-99">Hapus</button></div></li>`}).join(''):'<li class="emptyc">Keranjang masih kosong. <a href="produk.html">Pilih peralatan hiking</a></li>';
+  const si=$('#sumItems');if(si)si.innerHTML=n?ent.map(([k,c])=>{const x=item(k);return`<li>${thumb(x)}<div><b>${x.n}</b>${opt(x)?`<small>${opt(x)}</small>`:''}<span>× ${c}</span></div><strong>${rp(x.p*c)}</strong></li>`}).join(''):'<li class="emptyc">Belum ada produk.</li>';
+  const{s,sh,t}=sums();$('#sub').textContent=rp(s);$('#ship').textContent=zone&&s&&!zone.value?'Belum dihitung':rp(sh);$('#tot').textContent=rp(t);const bt=$('#barTot');if(bt)bt.textContent=rp(t);const bh=$('#barThumb');if(bh)bh.innerHTML=n?thumb(item(ent[0][0])):'';const bb=$('#coBar');if(bb)bb.hidden=!n;
+  const sn=$('#shipNote');if(sn&&zone)sn.textContent=zone.value?'Ongkir ke '+zone.options[zone.selectedIndex].text+': '+rp(sh)+'.':'Ongkir dihitung otomatis setelah provinsi dipilih.';
+  if(window.__coRefresh)window.__coRefresh();
 }
 if(zone)zone.addEventListener('change',upd);
 
-// Data pengiriman: disimpan di perangkat bila kotak "Simpan alamat" dicentang
-const v=el=>(el&&el.value||'').trim();
-const fN=$('#cName'),fP=$('#cPhone'),fC=$('#cCity'),fD=$('#cDist'),fA=$('#cAddr'),fS=$('#cSave'),SK='alterra-ship2';
-const shipData=()=>({n:v(fN),p:v(fP),z:zone&&zone.value&&zone.selectedIndex>=0?zone.options[zone.selectedIndex].text:'',c:v(fC),d:v(fD),a:v(fA)});
-if(fN&&fP&&fA&&fC&&fD){
-  try{const d=JSON.parse(localStorage.getItem(SK)||'{}');fN.value=d.n||'';fP.value=d.p||'';fC.value=d.c||'';fD.value=d.d||'';fA.value=d.a||'';
-    if(d.z&&zone){const o=[...zone.options].find(o=>o.text===d.z);if(o)zone.selectedIndex=o.index}}catch(e){}
-  if(me){if(!fN.value)fN.value=me.n||'';if(!fP.value)fP.value=me.p||''}
-  const sv=()=>{try{if(fS&&!fS.checked){localStorage.removeItem(SK);return}localStorage.setItem(SK,JSON.stringify(shipData()))}catch(e){}};
-  [fN,fP,fC,fD,fA].forEach(f=>f.addEventListener('input',()=>{f.removeAttribute('aria-invalid');sv()}));
+// Data pengiriman: alamat diketik sendiri, disimpan di perangkat
+const fN=$('#cName'),fP=$('#cPhone'),fA=$('#cAddr'),fCity=$('#cCity'),fDist=$('#cDist'),fSave=$('#cSave'),SK='alterra-ship';
+const shipData=()=>({n:(fN&&fN.value||'').trim(),p:(fP&&fP.value||'').trim(),a:(fA&&fA.value||'').trim(),city:(fCity&&fCity.value||'').trim(),dist:(fDist&&fDist.value||'').trim(),z:zone&&zone.value&&zone.options[zone.selectedIndex]?zone.options[zone.selectedIndex].text:''});
+if(fN&&fP&&fA){
+  try{const d=JSON.parse(localStorage.getItem(SK)||'{}');fN.value=d.n||'';fP.value=d.p||'';fA.value=d.a||'';if(fCity)fCity.value=d.c||'';if(fDist)fDist.value=d.k||'';if(d.zn&&zone)[...zone.options].forEach((o,i)=>{if(o.text===d.zn)zone.selectedIndex=i})}catch(e){}
+  const sv=()=>{try{if(fSave&&!fSave.checked){localStorage.removeItem(SK);return}localStorage.setItem(SK,JSON.stringify({n:fN.value,p:fP.value,a:fA.value,c:fCity?fCity.value:'',k:fDist?fDist.value:'',zn:zone&&zone.selectedIndex>0?zone.options[zone.selectedIndex].text:''}))}catch(e){}};
+  [fN,fP,fA,fCity,fDist].forEach(f=>f&&f.addEventListener('input',()=>{f.removeAttribute('aria-invalid');sv()}));
   if(zone)zone.addEventListener('change',()=>{zone.removeAttribute('aria-invalid');sv()});
-  if(fS)fS.addEventListener('change',sv);
+  if(fSave)fSave.addEventListener('change',sv);
 }
-const checkShip=()=>{
+const checkShip=quiet=>{
   if(!fN)return true;const d=shipData(),dg=d.p.replace(/\D/g,'');
-  const bad=d.n.length<2?[fN,'Isi nama penerima dulu.']:(dg.length<9||dg.length>15)?[fP,'Nomor WhatsApp belum benar.']:!d.z?[zone,'Pilih provinsi dulu.']:d.c.length<2?[fC,'Isi kota atau kabupaten.']:d.d.length<2?[fD,'Isi kecamatan.']:d.a.length<8?[fA,'Tulis alamat lengkap: jalan, nomor, RT/RW.']:null;
-  if(bad){bad[0].setAttribute('aria-invalid','true');bad[0].focus();toast(bad[1]);return false}
+  const bad=d.n.length<2?[fN,'Isi nama penerima dulu.']:(dg.length<9||dg.length>15)?[fP,'Nomor WhatsApp belum benar.']:!zone.value?[zone,'Pilih provinsi tujuan dulu.']:d.city.length<3?[fCity,'Isi kota atau kabupaten.']:d.dist.length<3?[fDist,'Isi kecamatan.']:d.a.length<10?[fA,'Tulis alamat lengkap: jalan, nomor rumah, RT/RW.']:null;
+  if(bad){if(!quiet){bad[0].setAttribute('aria-invalid','true');bad[0].focus();toast(bad[1])}return false}
   return true;
 };
-// Pesan WhatsApp: langsung detail pengiriman, lalu pesanan (rapi, tanpa daftar otomatis WhatsApp)
-const judul=t=>t.toLowerCase().replace(/(^|[\s.\-/])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
-const noHp=p=>{const d=p.replace(/\D/g,'');return /^0\d{9,13}$/.test(d)?d.replace(/^(\d{4})(\d{4})(\d+)$/,'$1-$2-$3'):p};
+
+// Checkout bertahap: 1 Keranjang · 2 Alamat · 3 Pembayaran
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const panels=[...document.querySelectorAll('.co-panel')];
+if(panels.length){
+  const HS={1:'',2:'#alamat',3:'#bayar'},SUB={1:'Periksa pesanan Anda sebelum melanjutkan.',2:'Lengkapi alamat pengiriman Anda untuk melanjutkan pesanan.',3:'Pilih cara pembayaran yang paling nyaman.'};
+  const hashStep=()=>({'#alamat':2,'#bayar':3}[location.hash]||1);
+  let cur=1;
+  const recap=()=>{const r=$('#recap'),d=shipData();if(r)r.innerHTML=`<div><b>${esc(d.n)}</b> · ${esc(d.p)}</div><p>${esc(d.a)}, Kec. ${esc(d.dist)}, ${esc(d.city)}, ${esc(d.z)}</p><button type="button" class="co-link" data-go="2">Ubah alamat</button>`};
+  const show=(n,push)=>{
+    if(n>1&&!Object.keys(cart).length)n=1;
+    if(n===3&&!checkShip(true))n=2;
+    cur=n;
+    panels.forEach(p=>{p.hidden=Number(p.dataset.step)!==n});
+    document.querySelectorAll('.co-steps li').forEach(li=>{const s=Number(li.dataset.s);li.classList.toggle('on',s===n);li.classList.toggle('done',s<n);if(s===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
+    const sb=$('#coSub');if(sb)sb.textContent=SUB[n];
+    if(n===3)recap();
+    if(push){try{history.pushState(null,'',location.pathname+location.search+HS[n])}catch(e){}const t=$('.co-steps');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
+  };
+  document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const n=Number(g.dataset.go);
+    if(n>1&&!Object.keys(cart).length){toast('Keranjang masih kosong.');return}
+    if(n===3&&!checkShip())return;
+    show(n,true)});
+  window.addEventListener('popstate',()=>show(hashStep(),false));
+  window.__coRefresh=()=>{if(cur>1&&!Object.keys(cart).length)show(1,false)};
+  show(hashStep(),false);
+}
 const msg=bayar=>{
-  const{s,sh,t}=sums(),d=shipData();
-  const kec=judul(d.d.replace(/^(kecamatan|kec\.?)\s+/i,'')),kota=judul(d.c);
-  const baris=Object.entries(cart).map(([k,c])=>{const x=item(k),o=opt(x);return '• '+x.n+(o?'\n   '+o:'')+'\n   '+c+' x '+rp(x.p)+' = '+rp(x.p*c)}).join('\n\n');
-  return '*DETAIL PENGIRIMAN*\nNama: '+d.n+'\nNo. WhatsApp: '+noHp(d.p)+'\nProvinsi: '+d.z+'\nKota/Kabupaten: '+kota+'\nKecamatan: '+kec+'\nAlamat: '+d.a
-    +'\n\n*PESANAN*\n'+baris
-    +'\n\n*RINCIAN BIAYA*\nSubtotal: '+rp(s)+'\nOngkir: '+rp(sh)+'\n*Total: '+rp(t)+'*'
-    +(bayar?'\n\nPembayaran: '+bayar:'');
+  const{s,sh,t}=sums(),d=shipData(),now=new Date(),p2=n=>String(n).padStart(2,'0');
+  const no='ALT-'+now.getFullYear()+p2(now.getMonth()+1)+p2(now.getDate())+'-'+p2(now.getHours())+p2(now.getMinutes())+(Math.floor(Math.random()*90)+10);
+  const tgl=p2(now.getDate())+'/'+p2(now.getMonth()+1)+'/'+now.getFullYear()+' '+p2(now.getHours())+'.'+p2(now.getMinutes())+' WIB';
+  const baris=Object.entries(cart).map(([k,c],n)=>{const x=item(k),o=opt(x);return (n+1)+'. '+x.n+(o?'\n    '+o:'')+'\n    '+c+' x '+rp(x.p)+' = '+rp(x.p*c)}).join('\n');
+  return '*PESANAN BARU - Alterra Outdoor Gear*\nNo. Pesanan: '+no+'\nTanggal: '+tgl
+    +'\n\n*Data Penerima*\nNama: '+d.n+'\nNo. HP/WA: '+d.p+'\nAlamat: '+d.a+'\nKecamatan: '+d.dist+'\nKota/Kab.: '+d.city+'\nProvinsi: '+d.z
+    +'\n\n*Rincian Pesanan*\n'+baris
+    +'\n\nSubtotal: '+rp(s)+'\nOngkir ('+d.z+'): '+rp(sh)+'\n*Total: '+rp(t)+'*'
+    +'\n\nPembayaran: '+bayar
+    +'\n\nMohon konfirmasi ketersediaan stok dan total pesanan. Terima kasih.';
 };
 const wa=t=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener');
+
+// Ringkasan pesanan di HP: tombol di bar bawah membuka/menutup kartu ringkasan
+const coBtn=$('#barBtn'),coSum=$('.co-sum');
+if(coBtn&&coSum){
+  coBtn.addEventListener('click',()=>{const o=coSum.classList.toggle('open');coBtn.setAttribute('aria-expanded',String(o))});
+  document.addEventListener('click',e=>{if(e.target.closest('[data-go]')){coSum.classList.remove('open');coBtn.setAttribute('aria-expanded','false')}});
+}
 
 // QRIS (tampilan contoh)
 const dlg=$('#qris');
@@ -172,28 +183,11 @@ if(dlg){let tm;
   $('#payQris').addEventListener('click',()=>{
     const{s,t}=sums();if(!s){toast('Keranjang masih kosong.');return}
     if(!checkShip())return;
-    drawQR(t);$('#qAmount').textContent=rp(t);const qs=$('#qShip');if(qs){const d=shipData();qs.textContent='Kirim ke '+d.n+' · '+d.z}dlg.showModal();let sec=900;clearInterval(tm);
+    drawQR(t);$('#qAmount').textContent=rp(t);const qs=$('#qShip');if(qs){const d=shipData();qs.textContent='Kirim ke '+d.n+' · '+d.city+', '+d.z}dlg.showModal();let sec=900;clearInterval(tm);
     const tick=()=>{$('#timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');if(sec--<=0){clearInterval(tm);dlg.close()}};tick();tm=setInterval(tick,1000)});
   $('#qClose').addEventListener('click',()=>{clearInterval(tm);dlg.close()});
-  $('#paid').addEventListener('click',()=>{clearInterval(tm);dlg.close();saveOrder('QRIS');wa(msg('QRIS - sudah dibayar, mohon dicek'))});
-  $('#payWa').addEventListener('click',()=>{if(!sums().s){toast('Keranjang masih kosong.');return}if(!checkShip())return;saveOrder('WhatsApp');wa(msg(''))});
-}
-
-// Langkah checkout: Keranjang → Alamat → Pembayaran
-const panels=[1,2,3].map(i=>$('#stp'+i)),stepEls=[...document.querySelectorAll('.ck-steps li')];
-if(panels[0]){
-  const go=n=>{
-    panels.forEach((p,i)=>p.hidden=i!==n-1);
-    stepEls.forEach((li,i)=>{li.classList.toggle('on',i===n-1);li.classList.toggle('done',i<n-1);i===n-1?li.setAttribute('aria-current','step'):li.removeAttribute('aria-current')});
-    if(n===3){const d=shipData();$('#recName').textContent=d.n+' · '+d.p;$('#recAddr').textContent=[d.a,'Kec. '+d.d,d.c,d.z].join(', ')}
-    $('.ck-steps').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  };
-  const lg=$('#ckLogin');
-  if(lg){if(me){lg.textContent='Masuk sebagai '+me.n+'. Pesanan ini akan tercatat di riwayat akun Anda.'}else{lg.innerHTML='Sudah punya akun? <a href="akun.html">Masuk</a> atau <a href="akun.html?daftar=1">daftar</a> agar data terisi otomatis dan pesanan tercatat.'}}
-  $('#toStep2').addEventListener('click',()=>{if(!Object.keys(cart).length){toast('Keranjang masih kosong.');return}go(2)});
-  $('#backStep1').addEventListener('click',()=>go(1));
-  $('#toStep3').addEventListener('click',()=>{if(!checkShip())return;go(3)});
-  $('#backStep2').addEventListener('click',()=>go(2));
+  $('#paid').addEventListener('click',()=>{clearInterval(tm);dlg.close();wa(msg('QRIS - sudah dibayar, mohon dicek'))});
+  $('#payWa').addEventListener('click',()=>{if(!sums().s){toast('Keranjang masih kosong.');return}if(!checkShip())return;wa(msg('Belum dibayar - mohon info cara pembayaran'))});
 }
 
 // Form kontak & newsletter
@@ -345,6 +339,24 @@ document.addEventListener('change',e=>{
   });
   window.addEventListener('popstate',()=>{const h=location.hash.slice(1);show(KAT[h]?h:null,false)});
   const h0=location.hash.slice(1);if(KAT[h0])show(h0,false);
+})();
+
+// Artikel: progres baca, daftar isi aktif, daftar isi terbuka di desktop
+(()=>{
+  const ar=document.querySelector('.ar-body');if(!ar)return;
+  const bar=document.querySelector('.ar-progress i'),toc=document.querySelector('.ar-toc');
+  const mq=window.matchMedia('(min-width:960px)');
+  const sync=()=>{if(toc)toc.open=mq.matches};sync();
+  if(mq.addEventListener)mq.addEventListener('change',sync);else if(mq.addListener)mq.addListener(sync);
+  let t=0;
+  const onScroll=()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const r=ar.getBoundingClientRect(),h=Math.max(r.height-innerHeight*.6,1);const p=Math.min(1,Math.max(0,(-r.top+innerHeight*.2)/h));if(bar)bar.style.width=(p*100)+'%'})};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const links=[...document.querySelectorAll('.ar-toc a[href^="#"]')];
+  if(links.length&&'IntersectionObserver' in window){
+    const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);if(a)a.classList.add('on')}})},{rootMargin:'-20% 0px -70% 0px'});
+    map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el)});
+  }
 })();
 
 render();upd();
