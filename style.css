@@ -1381,3 +1381,19 @@ main:has(.ar2){overflow-x:clip}
 #qris #paid{grid-area:5/2}
 #qris #qClose{grid-area:6/2}
 }
+/* ===== Header artikel: foto lebar + judul besar (gaya sama dengan halaman Kategori) ===== */
+.art-hero{min-height:280px}
+.art-hero .kx-hero-in{padding:1.4rem 1.1rem 2rem}
+.art-top{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .7rem;margin-bottom:1.1rem}
+.art-top .kx-crumbs{margin:0;font-size:.82rem}
+.art-hero .kembali{margin:0;gap:.5rem;padding:.65rem 1.25rem .65rem 1rem;background:#fff;color:var(--g);font-size:1rem;font-weight:700;border:0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.art-hero .kembali:hover{background:var(--o);color:#fff}
+.art-hero h1{max-width:26ch;font-size:clamp(1.65rem,4.4vw,2.7rem)}
+.art-hero p.art-lead{max-width:54ch;font-size:1rem;line-height:1.6}
+.art-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.3rem;margin-top:1.1rem;font-size:.85rem;color:#e3eadc}
+.art-meta span{display:inline-flex;align-items:center;gap:.45rem}
+.art-meta .ar-av{flex:none;width:30px;height:30px;font-size:.8rem;background:var(--o);color:#fff}
+.ar2{padding-top:1.6rem}
+@media(min-width:800px){.art-hero{min-height:320px}.art-hero .kx-hero-in{padding:1.8rem 1.5rem 2.4rem}}
+@media(max-width:560px){.art-hero .kembali{font-size:.95rem;padding:.6rem 1.1rem .6rem .9rem}}
+.art-hero p.art-meta{max-width:none}
